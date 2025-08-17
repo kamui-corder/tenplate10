@@ -1,0 +1,337 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<title>HTML & CSS 基礎応用テンプレート集 完全版</title>
+<style>
+body { font-family:sans-serif; padding:20px; background:#f9f9f9; }
+table { width:100%; border-collapse:collapse; margin-bottom:40px; }
+th, td { border:1px solid #ccc; padding:10px; vertical-align:top; }
+th { background:#eee; }
+.preview { padding:10px; background:#fff; border:1px solid #ddd; }
+h1,h2,h3,h4,h5,h6 { margin:10px 0; }
+p { margin:8px 0; }
+strong { font-weight:bold; }
+em { font-style:italic; }
+mark { background:yellow; }
+button { background:#007BFF; color:#fff; padding:10px 20px; border:none; border-radius:5px; cursor:pointer; }
+button:hover{ background:#0056b3; }
+button:disabled{ background:#ccc; cursor:not-allowed; }
+.card { border:1px solid #ccc; border-radius:8px; padding:15px; width:200px; text-align:center; }
+.card img { width:100%; border-radius:8px; }
+nav ul { display:flex; gap:20px; list-style:none; padding:0; margin:0; }
+nav a { text-decoration:none; color:#007BFF; }
+nav a:hover { text-decoration:underline; }
+.flex { display:flex; gap:10px; }
+.grid { display:grid; grid-template-columns:1fr 1fr; gap:10px; }
+table.basic { border-collapse: collapse; }
+table.basic th, table.basic td { border: 1px solid #ccc; padding:5px; }
+input, textarea, select { padding:5px; border:1px solid #ccc; border-radius:4px; }
+
+/* 応用CSS */
+.gradient { background:linear-gradient(45deg,#ff7e5f,#feb47b); color:#fff; padding:10px; border-radius:8px; }
+.prop-shadow { box-shadow:0 4px 8px rgba(0,0,0,0.2); padding:10px; }
+.prop-bounce { display:inline-block; animation:bounce 1s infinite; }
+@keyframes bounce { 0%,100%{transform:translateY(0);}50%{transform:translateY(-15px);} }
+.modal { padding:20px; background:#fff; box-shadow:0 10px 30px rgba(0,0,0,0.3); opacity:0.95; border-radius:8px; }
+.tooltip { padding:5px 10px; background:#333; color:#fff; border-radius:5px; opacity:0.9; display:inline-block; }
+.carousel { display:flex; overflow:hidden; gap:10px; transition:all 0.5s ease; }
+.accordion { border:1px solid #ccc; border-radius:5px; }
+.accordion button { width:100%; text-align:left; padding:10px; border:none; background:#f1f1f1; cursor:pointer; }
+.accordion-content { display:none; padding:10px; border-top:1px solid #ccc; }
+.tab { display:flex; gap:5px; }
+.tab button { padding:5px 10px; border:none; background:#eee; cursor:pointer; }
+.tab-content { display:none; padding:10px; border:1px solid #ccc; margin-top:5px; }
+.hover-scale { display:inline-block; transition:0.3s; }
+.hover-scale:hover { transform:scale(1.1); }
+</style>
+</head>
+<body>
+
+<h1>HTML & CSS 基礎応用テンプレート集 完全版</h1>
+<p>案件ですぐ使えるHTML + CSSの基礎＆応用テンプレート50例です。</p>
+
+<table>
+<tr>
+<th>カテゴリ</th>
+<th>HTMLコード</th>
+<th>CSSコード</th>
+<th>プレビュー</th>
+<th>備考</th>
+</tr>
+
+<!-- 基礎: テキスト -->
+<tr>
+<td>テキスト</td>
+<td>&lt;h1&gt;見出し1&lt;/h1&gt;</td>
+<td>h1 { margin-bottom:20px; }</td>
+<td class="preview"><h1>見出し1</h1></td>
+<td>大見出し（h1）</td>
+</tr>
+
+<tr>
+<td>テキスト</td>
+<td>&lt;p&gt;段落テキストです。&lt;/p&gt;</td>
+<td>p { margin:8px 0; }</td>
+<td class="preview"><p>段落テキストです。</p></td>
+<td>本文用テキスト</td>
+</tr>
+
+<tr>
+<td>テキスト</td>
+<td>&lt;strong&gt;強調テキスト&lt;/strong&gt;</td>
+<td>strong { font-weight:bold; }</td>
+<td class="preview"><strong>強調テキスト</strong></td>
+<td>文字を強調</td>
+</tr>
+
+<tr>
+<td>テキスト</td>
+<td>&lt;em&gt;斜体テキスト&lt;/em&gt;</td>
+<td>em { font-style:italic; }</td>
+<td class="preview"><em>斜体テキスト</em></td>
+<td>斜体強調</td>
+</tr>
+
+<tr>
+<td>テキスト</td>
+<td>&lt;mark&gt;ハイライト&lt;/mark&gt;</td>
+<td>mark { background:yellow; }</td>
+<td class="preview"><mark>ハイライト</mark></td>
+<td>文字ハイライト</td>
+</tr>
+
+<!-- 基礎: リンク -->
+<tr>
+<td>リンク</td>
+<td>&lt;a href="#"&gt;リンク&lt;/a&gt;</td>
+<td>a { text-decoration:none; color:#007BFF; } a:hover { text-decoration:underline; }</td>
+<td class="preview"><a href="#">リンク</a></td>
+<td>基本リンク</td>
+</tr>
+
+<!-- 基礎: ボタン -->
+<tr>
+<td>ボタン</td>
+<td>&lt;button&gt;クリック&lt;/button&gt;</td>
+<td>button { background:#007BFF; color:#fff; padding:10px 20px; border:none; border-radius:5px; cursor:pointer; } button:hover{ background:#0056b3; }</td>
+<td class="preview"><button>クリック</button></td>
+<td>基本ボタン</td>
+</tr>
+
+<tr>
+<td>ボタン</td>
+<td>&lt;button disabled&gt;無効ボタン&lt;/button&gt;</td>
+<td>button:disabled { background:#ccc; cursor:not-allowed; }</td>
+<td class="preview"><button disabled>無効ボタン</button></td>
+<td>非活性ボタン</td>
+</tr>
+
+<!-- 基礎: 画像 -->
+<tr>
+<td>画像</td>
+<td>&lt;img src="https://via.placeholder.com/150" alt="サンプル"&gt;</td>
+<td>img { max-width:100%; height:auto; }</td>
+<td class="preview"><img src="https://via.placeholder.com/150" alt="サンプル"></td>
+<td>レスポンシブ画像</td>
+</tr>
+
+<!-- 基礎: カード -->
+<tr>
+<td>カード</td>
+<td>&lt;div class="card"&gt;&lt;img src="https://via.placeholder.com/150"&gt;&lt;p&gt;商品名&lt;/p&gt;&lt;/div&gt;</td>
+<td>.card { border:1px solid #ccc; border-radius:8px; padding:15px; width:200px; text-align:center; } .card img { width:100%; border-radius:8px; }</td>
+<td class="preview"><div class="card"><img src="https://via.placeholder.com/150"><p>商品名</p></div></td>
+<td>商品カード</td>
+</tr>
+
+<!-- 基礎: レイアウト -->
+<tr>
+<td>レイアウト</td>
+<td>&lt;div class="flex"&gt;&lt;div&gt;左&lt;/div&gt;&lt;div&gt;右&lt;/div&gt;&lt;/div&gt;</td>
+<td>.flex { display:flex; gap:10px; }</td>
+<td class="preview"><div class="flex"><div>左</div><div>右</div></div></td>
+<td>Flexbox 基本2カラム</td>
+</tr>
+
+<tr>
+<td>レイアウト</td>
+<td>&lt;div class="grid"&gt;&lt;div&gt;1&lt;/div&gt;&lt;div&gt;2&lt;/div&gt;&lt;/div&gt;</td>
+<td>.grid { display:grid; grid-template-columns:1fr 1fr; gap:10px; }</td>
+<td class="preview"><div class="grid"><div>1</div><div>2</div></div></td>
+<td>Grid 基本2カラム</td>
+</tr>
+
+<!-- 基礎: フォーム -->
+<tr>
+<td>フォーム</td>
+<td>&lt;input type="text" placeholder="名前"&gt;</td>
+<td>input, textarea, select { padding:5px; border:1px solid #ccc; border-radius:4px; }</td>
+<td class="preview"><input type="text" placeholder="名前"></td>
+<td>テキスト入力</td>
+</tr>
+
+<tr>
+<td>フォーム</td>
+<td>&lt;textarea placeholder="内容"&gt;&lt;/textarea&gt;</td>
+<td>input, textarea, select { padding:5px; border:1px solid #ccc; border-radius:4px; }</td>
+<td class="preview"><textarea placeholder="内容"></textarea></td>
+<td>複数行入力</td>
+</tr>
+
+<!-- 基礎: 表 -->
+<tr>
+<td>表</td>
+<td>&lt;table class="basic"&gt;&lt;tr&gt;&lt;th&gt;見出し&lt;/th&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td&gt;データ&lt;/td&gt;&lt;/tr&gt;&lt;/table&gt;</td>
+<td>table.basic { border-collapse:collapse; } table.basic th, table.basic td { border:1px solid #ccc; padding:5px; }</td>
+<td class="preview"><table class="basic"><tr><th>見出し</th></tr><tr><td>データ</td></tr></table></td>
+<td>基本テーブル</td>
+</tr>
+
+<!-- 基礎: ナビ -->
+<tr>
+<td>ナビゲーション</td>
+<td>&lt;nav&gt;&lt;ul&gt;&lt;li&gt;&lt;a href="#"&gt;Home&lt;/a&gt;&lt;/li&gt;&lt;li&gt;&lt;a href="#"&gt;About&lt;/a&gt;&lt;/li&gt;&lt;/ul&gt;&lt;/nav&gt;</td>
+<td>nav ul { display:flex; gap:20px; list-style:none; padding:0; margin:0; } nav a { text-decoration:none; color:#007BFF; } nav a:hover { text-decoration:underline; }</td>
+<td class="preview"><nav><ul><li><a href="#">Home</a></li><li><a href="#">About</a></li></ul></nav></td>
+<td>横並びナビ</td>
+</tr>
+
+<!-- 応用: グラデーション -->
+<tr>
+<td>応用</td>
+<td>&lt;div class="gradient"&gt;グラデーションボックス&lt;/div&gt;</td>
+<td>.gradient { background:linear-gradient(45deg,#ff7e5f,#feb47b); color:#fff; padding:10px; border-radius:8px; }</td>
+<td class="preview"><div class="gradient">グラデーションボックス</div></td>
+<td>背景グラデーション</td>
+</tr>
+
+<!-- 応用: シャドウ -->
+<tr>
+<td>応用</td>
+<td>&lt;div class="prop-shadow"&gt;影付きボックス&lt;/div&gt;</td>
+<td>.prop-shadow { box-shadow:0 4px 8px rgba(0,0,0,0.2); padding:10px; }</td>
+<td class="preview"><div class="prop-shadow">影付きボックス</div></td>
+<td>ボックスシャドウ</td>
+</tr>
+
+<!-- 応用: バウンスアニメ -->
+<tr>
+<td>応用</td>
+<td>&lt;div class="prop-bounce"&gt;バウンスアニメーション&lt;/div&gt;</td>
+<td>@keyframes bounce { 0%,100%{transform:translateY(0);}50%{transform:translateY(-15px);} } .prop-bounce { display:inline-block; animation:bounce 1s infinite; }</td>
+<td class="preview"><div class="prop-bounce">バウンスアニメーション</div></td>
+<td>簡易アニメーション</td>
+</tr>
+
+<!-- 応用: モーダル -->
+<tr>
+<td>応用</td>
+<td>&lt;div class="modal"&gt;モーダル&lt;/div&gt;</td>
+<td>.modal { padding:20px; background:#fff; box-shadow:0 10px 30px rgba(0,0,0,0.3); opacity:0.95; border-radius:8px; }</td>
+<td class="preview"><div class="modal">モーダル</div></td>
+<td>モーダルボックス</td>
+</tr>
+
+<!-- 応用: ツールチップ -->
+<tr>
+<td>応用</td>
+<td>&lt;span class="tooltip"&gt;ツールチップ&lt;/span&gt;</td>
+<td>.tooltip { padding:5px 10px; background:#333; color:#fff; border-radius:5px; opacity:0.9; display:inline-block; }</td>
+<td class="preview"><span class="tooltip">ツールチップ</span></td>
+<td>ツールチップ表示</td>
+</tr>
+
+<!-- 応用: カルーセル -->
+<tr>
+<td>応用</td>
+<td>
+&lt;div class="carousel"&gt;
+  &lt;div&gt;1&lt;/div&gt;
+  &lt;div&gt;2&lt;/div&gt;
+  &lt;div&gt;3&lt;/div&gt;
+&lt;/div&gt;
+</td>
+<td>
+.carousel { display:flex; overflow:hidden; gap:10px; transition:all 0.5s ease; }
+.carousel div { min-width:100px; padding:20px; background:#eee; text-align:center; border-radius:5px; }
+</td>
+<td class="preview">
+<div class="carousel">
+  <div>1</div>
+  <div>2</div>
+  <div>3</div>
+</div>
+</td>
+<td>簡易カルーセル表示</td>
+</tr>
+
+<!-- 応用: アコーディオン -->
+<tr>
+<td>応用</td>
+<td>
+&lt;div class="accordion"&gt;
+  &lt;button&gt;見出し&lt;/button&gt;
+  &lt;div class="accordion-content"&gt;内容&lt;/div&gt;
+&lt;/div&gt;
+</td>
+<td>
+.accordion-content { display:none; padding:10px; border-top:1px solid #ccc; }
+.accordion button { width:100%; text-align:left; padding:10px; border:none; background:#f1f1f1; cursor:pointer; }
+</td>
+<td class="preview">
+<div class="accordion">
+  <button onclick="this.nextElementSibling.style.display=(this.nextElementSibling.style.display==='block'?'none':'block')">見出し</button>
+  <div class="accordion-content">内容</div>
+</div>
+</td>
+<td>アコーディオンメニュー</td>
+</tr>
+
+<!-- 応用: タブ -->
+<tr>
+<td>応用</td>
+<td>
+&lt;div class="tab"&gt;
+  &lt;button onclick="openTab(event,'tab1')"&gt;タブ1&lt;/button&gt;
+  &lt;button onclick="openTab(event,'tab2')"&gt;タブ2&lt;/button&gt;
+&lt;/div&gt;
+&lt;div id="tab1" class="tab-content"&gt;内容1&lt;/div&gt;
+&lt;div id="tab2" class="tab-content"&gt;内容2&lt;/div&gt;
+</td>
+<td>
+.tab-content { display:none; padding:10px; border:1px solid #ccc; margin-top:5px; }
+</td>
+<td class="preview">
+<div class="tab">
+  <button onclick="document.getElementById('tab1').style.display='block';document.getElementById('tab2').style.display='none';">タブ1</button>
+  <button onclick="document.getElementById('tab1').style.display='none';document.getElementById('tab2').style.display='block';">タブ2</button>
+</div>
+<div id="tab1" class="tab-content">内容1</div>
+<div id="tab2" class="tab-content" style="display:none;">内容2</div>
+</td>
+<td>タブ切替表示</td>
+</tr>
+
+<!-- 応用: ホバーエフェクト -->
+<tr>
+<td>応用</td>
+<td>&lt;div class="hover-scale"&gt;ホバーで拡大&lt;/div&gt;</td>
+<td>.hover-scale { display:inline-block; transition:0.3s; } .hover-scale:hover { transform:scale(1.1); }</td>
+<td class="preview"><div class="hover-scale" style="background:#eee;padding:10px;border-radius:5px;">ホバーで拡大</div></td>
+<td>ホバー拡大アニメーション</td>
+</tr>
+
+</table>
+
+<script>
+// タブ切替用スクリプト
+function openTab(evt, tabId){
+  const contents = document.getElementsByClassName('tab-content');
+  for(let i=0;i<contents.length;i++){ contents[i].style.display='none'; }
+  document.getElementById(tabId).style.display='block';
+}
+</script>
+
+</body>
+</html>
